@@ -1,123 +1,148 @@
-# Software Modules - Smart Vending Machine
+# طراحی ماژول‌های سیستم دستگاه فروش خودکار هوشمند
 
-## 1. Introduction
+## ۱. معرفی
 
-The Smart Vending Machine system is divided into several independent modules. Each module is responsible for a specific part of the system.
+در طراحی نرم‌افزار دستگاه فروش خودکار هوشمند، سیستم به چند ماژول مستقل تقسیم می‌شود. هر ماژول وظیفه مشخصی بر عهده دارد و برای انجام فرایند خرید با سایر ماژول‌ها ارتباط برقرار می‌کند.
 
-The purpose of modular design is to improve maintainability, readability, and system organization.
+هدف از این تقسیم‌بندی، ساده‌تر شدن طراحی، پیاده‌سازی، آزمایش و نگهداری نرم‌افزار است.
 
-## 2. Module Decomposition
+## ۲. معرفی ماژول‌های سیستم
 
-### 2.1 Product Management Module
+### ۲.۱. ماژول مدیریت کالا
 
-**Responsibility:**
-- Display available products.
-- Display product prices.
-- Allow customers to select products.
-- Manage product information.
+**وظایف:**
 
-**Input:**
-- Product selection.
-- Product information.
+- نمایش کالاهای موجود
+- نمایش قیمت کالاها
+- دریافت انتخاب مشتری
+- نگهداری اطلاعات مربوط به کالاها
 
-**Output:**
-- Product details.
-- Selected product information.
+**ورودی‌ها:**
 
-### 2.2 Payment Management Module
+- اطلاعات کالاها
+- انتخاب مشتری
 
-**Responsibility:**
-- Receive cash payments.
-- Process card payment requests.
-- Validate payment results.
-- Determine whether payment is successful.
+**خروجی‌ها:**
 
-**Input:**
-- Coins.
-- Card payment requests.
-- Payment responses.
+- فهرست کالاها و قیمت‌ها
+- اطلاعات کالای انتخاب‌شده
 
-**Output:**
-- Payment status.
-- Payment confirmation.
+### ۲.۲. ماژول مدیریت پرداخت
 
-### 2.3 Inventory Management Module
+**وظایف:**
 
-**Responsibility:**
-- Check product availability.
-- Track product quantities.
-- Update inventory after successful dispensing.
-- Allow authorized operators to update stock.
+- دریافت پرداخت نقدی
+- ارسال درخواست پرداخت کارتی
+- بررسی نتیجه تراکنش
+- تأیید یا رد پرداخت
 
-**Input:**
-- Product ID.
-- Inventory information.
-- Dispensing result.
+**ورودی‌ها:**
 
-**Output:**
-- Availability status.
-- Updated inventory information.
+- مبلغ پرداختی
+- اطلاعات پرداخت کارتی
+- پاسخ درگاه پرداخت
 
-### 2.4 Dispensing Management Module
+**خروجی‌ها:**
 
-**Responsibility:**
-- Start the product dispensing mechanism.
-- Control the delivery process.
-- Detect dispensing failures.
+- وضعیت پرداخت
+- نتیجه اعتبارسنجی تراکنش
 
-**Input:**
-- Selected product.
-- Payment confirmation.
-- Product availability status.
+### ۲.۳. ماژول مدیریت موجودی
 
-**Output:**
-- Dispensing result.
-- Success or failure status.
+**وظایف:**
 
-### 2.5 Refund Management Module
+- بررسی موجود بودن کالا
+- نگهداری تعداد کالاهای موجود
+- کاهش موجودی پس از تحویل موفق کالا
+- فراهم کردن امکان به‌روزرسانی موجودی توسط اپراتور
 
-**Responsibility:**
-- Calculate change for cash payments.
-- Initiate refunds when a paid purchase cannot be completed.
-- Record refund status.
+**ورودی‌ها:**
 
-**Input:**
-- Payment information.
-- Purchase result.
-- Amount paid.
+- شناسه کالا
+- اطلاعات موجودی
+- نتیجه فرایند تحویل
 
-**Output:**
-- Change amount.
-- Refund status.
+**خروجی‌ها:**
 
-### 2.6 Error Management Module
+- وضعیت موجودی کالا
+- اطلاعات به‌روزرسانی‌شده موجودی
 
-**Responsibility:**
-- Detect system errors.
-- Record payment and dispensing failures.
-- Display appropriate error messages.
+### ۲.۴. ماژول تحویل کالا
 
-**Input:**
-- Error information from other modules.
+**وظایف:**
 
-**Output:**
-- Error messages.
-- Error logs.
+- آغاز فرایند تحویل کالا
+- کنترل سازوکار تحویل
+- تشخیص خطاهای مربوط به تحویل کالا
 
-## 3. Module Interaction
+**ورودی‌ها:**
 
-The modules communicate with each other to complete a purchase.
+- اطلاعات کالای انتخاب‌شده
+- تأیید پرداخت
+- وضعیت موجودی کالا
 
-For example:
+**خروجی‌ها:**
 
-1. Product Management receives the customer's selection.
-2. Inventory Management checks product availability.
-3. Payment Management processes the payment.
-4. Dispensing Management delivers the product.
-5. Inventory Management updates the stock.
-6. Refund Management handles change or refunds when necessary.
-7. Error Management records failures.
+- نتیجه فرایند تحویل
+- وضعیت موفقیت یا شکست تحویل
 
-## 4. Conclusion
+### ۲.۵. ماژول مدیریت بازپرداخت
 
-Dividing the system into separate modules makes the software easier to understand, test, maintain, and improve.
+**وظایف:**
+
+- محاسبه باقی‌مانده وجه پرداخت نقدی
+- آغاز فرایند بازپرداخت در صورت ناموفق بودن تحویل
+- ثبت وضعیت بازپرداخت
+
+**ورودی‌ها:**
+
+- اطلاعات پرداخت
+- نتیجه خرید
+- مبلغ پرداخت‌شده
+
+**خروجی‌ها:**
+
+- مبلغ باقی‌مانده وجه
+- وضعیت بازپرداخت
+
+### ۲.۶. ماژول مدیریت خطاها
+
+**وظایف:**
+
+- شناسایی خطاهای سیستم
+- ثبت خطاهای پرداخت و تحویل کالا
+- نمایش پیام مناسب به مشتری
+- نگهداری اطلاعات خطاها برای بررسی‌های بعدی
+
+**ورودی‌ها:**
+
+- اطلاعات خطاهای سایر ماژول‌ها
+
+**خروجی‌ها:**
+
+- پیام‌های خطا
+- گزارش خطاهای سیستم
+
+## ۳. ارتباط بین ماژول‌ها
+
+ماژول‌های سیستم برای تکمیل فرایند خرید با یکدیگر ارتباط دارند.
+
+برای مثال:
+
+۱. ماژول مدیریت کالا، انتخاب مشتری را دریافت می‌کند.
+
+۲. ماژول مدیریت موجودی، موجود بودن کالای انتخاب‌شده را بررسی می‌کند.
+
+۳. ماژول مدیریت پرداخت، عملیات پرداخت را انجام می‌دهد.
+
+۴. پس از تأیید پرداخت، ماژول تحویل کالا فعال می‌شود.
+
+۵. پس از تحویل موفق، ماژول مدیریت موجودی تعداد کالا را به‌روزرسانی می‌کند.
+
+۶. در صورت نیاز، ماژول مدیریت بازپرداخت عملیات بازگرداندن وجه را انجام می‌دهد.
+
+۷. در صورت بروز خطا، ماژول مدیریت خطاها اطلاعات مربوط به آن را ثبت می‌کند.
+
+## ۴. جمع‌بندی
+
+تقسیم سیستم به ماژول‌های مستقل باعث می‌شود وظایف هر بخش مشخص باشد و تغییر یا اصلاح یک بخش، تأثیر غیرضروری بر سایر بخش‌ها نداشته باشد.
