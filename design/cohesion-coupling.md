@@ -1,59 +1,57 @@
-# Cohesion and Coupling Analysis
+# بررسی انسجام و وابستگی ماژول‌های سیستم
 
-## 1. Introduction
+## ۱. معرفی
 
-Cohesion and coupling are important concepts in software design.
+انسجام و وابستگی از مفاهیم مهم در طراحی نرم‌افزار هستند که کیفیت ساختار ماژول‌های سیستم را مشخص می‌کنند.
 
-A good software design aims to achieve high cohesion within modules and low coupling between modules.
+در طراحی مناسب، هر ماژول باید وظایف مرتبط و مشخصی داشته باشد و وابستگی غیرضروری آن به سایر ماژول‌ها به حداقل برسد.
 
-## 2. Cohesion Analysis
+## ۲. بررسی انسجام ماژول‌ها (Cohesion)
 
-Cohesion describes how closely related the responsibilities of a module are.
+انسجام نشان می‌دهد وظایف مختلف داخل یک ماژول تا چه اندازه با یکدیگر مرتبط هستند.
 
-In the Smart Vending Machine system, each module is designed to perform a specific group of related tasks.
+در سیستم دستگاه فروش خودکار هوشمند، هر ماژول برای انجام مجموعه‌ای از وظایف مرتبط طراحی شده است.
 
-Examples:
+برای مثال:
 
-- Product Management handles product information and selection.
-- Payment Management handles payment processing and validation.
-- Inventory Management handles stock information and availability.
-- Dispensing Management controls product delivery.
-- Refund Management handles change and refunds.
-- Error Management handles system errors and error logs.
+- ماژول مدیریت کالا، مسئول نمایش و انتخاب کالاها است.
+- ماژول مدیریت پرداخت، وظایف مربوط به دریافت و اعتبارسنجی پرداخت را انجام می‌دهد.
+- ماژول مدیریت موجودی، مسئول بررسی و به‌روزرسانی تعداد کالاها است.
+- ماژول تحویل کالا، عملیات مربوط به تحویل کالای انتخاب‌شده را کنترل می‌کند.
+- ماژول مدیریت بازپرداخت، مسئول محاسبه باقی‌مانده وجه و بازپرداخت است.
+- ماژول مدیریت خطاها، وظایف مربوط به شناسایی و ثبت خطاها را انجام می‌دهد.
 
-These responsibilities are closely related within each module.
+بنابراین وظایف داخل هر ماژول با مسئولیت اصلی آن ارتباط دارند و طراحی سیستم با هدف دستیابی به انسجام بالا انجام شده است.
 
-Therefore, the proposed design aims to achieve High Cohesion.
+## ۳. بررسی وابستگی ماژول‌ها (Coupling)
 
-## 3. Coupling Analysis
+وابستگی نشان می‌دهد ماژول‌های مختلف سیستم تا چه اندازه برای انجام وظایف خود به یکدیگر نیاز دارند.
 
-Coupling describes the level of dependency between different modules.
+در سیستم دستگاه فروش خودکار هوشمند، برخی ماژول‌ها برای تکمیل فرایند خرید باید با یکدیگر ارتباط برقرار کنند.
 
-The modules in this system need to communicate, but unnecessary dependencies should be avoided.
+برای مثال:
 
-Examples:
+- ماژول مدیریت پرداخت، نتیجه پرداخت را در اختیار ماژول تحویل کالا قرار می‌دهد.
+- ماژول مدیریت موجودی، وضعیت موجود بودن کالا را اعلام می‌کند.
+- ماژول تحویل کالا، نتیجه عملیات تحویل را به ماژول مدیریت موجودی اطلاع می‌دهد.
+- ماژول مدیریت بازپرداخت، برای انجام بازپرداخت به اطلاعات پرداخت و نتیجه خرید نیاز دارد.
+- ماژول مدیریت خطاها، اطلاعات خطا را از بخش‌های مختلف سیستم دریافت می‌کند.
 
-- Payment Management sends payment confirmation to Dispensing Management.
-- Inventory Management provides product availability information.
-- Dispensing Management sends the delivery result to Inventory Management.
-- Refund Management uses payment and purchase information to process refunds.
-- Error Management receives error information from other modules.
+این ارتباط‌ها برای عملکرد صحیح سیستم ضروری هستند؛ اما باید از وابستگی‌های غیرضروری بین ماژول‌ها جلوگیری شود.
 
-Each module communicates through clearly defined inputs and outputs.
+به همین دلیل، ارتباط ماژول‌ها باید از طریق ورودی‌ها، خروجی‌ها و رابط‌های مشخص انجام شود.
 
-Therefore, the proposed design aims to achieve Low Coupling.
+## ۴. نتیجه بررسی
 
-## 4. Design Evaluation
-
-| Design Concept | Target | Explanation |
+| مفهوم | هدف طراحی | توضیح |
 |---|---|---|
-| Cohesion | High | Each module has a clear and focused responsibility. |
-| Coupling | Low | Modules communicate through limited and defined interfaces. |
+| انسجام (Cohesion) | بالا | هر ماژول وظایف مشخص و مرتبط با یکدیگر دارد. |
+| وابستگی (Coupling) | پایین | ارتباط بین ماژول‌ها محدود و بر اساس رابط‌های مشخص است. |
 
-## 5. Conclusion
+## ۵. جمع‌بندی
 
-The proposed modular design follows the principles of high cohesion and low coupling.
+در طراحی پیشنهادی سیستم دستگاه فروش خودکار هوشمند، تلاش شده است هر ماژول مسئولیت مشخصی داشته باشد و از انجام وظایف نامرتبط در یک ماژول جلوگیری شود.
 
-This approach improves maintainability, testability, and flexibility.
+همچنین ارتباط بین ماژول‌ها به نیازهای واقعی سیستم محدود شده است.
 
-Changes in one module should have minimal impact on other modules.
+رعایت اصول انسجام بالا و وابستگی پایین باعث افزایش قابلیت نگهداری، آزمایش و توسعه نرم‌افزار می‌شود.
