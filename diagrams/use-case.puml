@@ -1,0 +1,45 @@
+@startuml
+
+left to right direction
+
+actor Customer
+actor Operator
+actor "Payment Gateway" as Payment
+actor Technician
+
+rectangle "Smart Vending Machine" {
+
+    usecase "View Products and Prices" as UC1
+    usecase "Select Product" as UC2
+    usecase "Make Payment" as UC3
+    usecase "Validate Payment" as UC4
+    usecase "Check Product Availability" as UC5
+    usecase "Dispense Product" as UC6
+    usecase "Return Change" as UC7
+    usecase "Request Refund" as UC8
+
+    usecase "View Inventory" as UC9
+    usecase "Update Inventory" as UC10
+    usecase "Manage Product Prices" as UC11
+    usecase "View Error Logs" as UC12
+}
+
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC7
+Customer --> UC8
+
+UC3 .> UC4 : <<include>>
+UC6 .> UC5 : <<include>>
+UC8 .> UC6 : <<extend>>
+
+Payment --> UC4
+
+Operator --> UC9
+Operator --> UC10
+Operator --> UC11
+
+Technician --> UC12
+
+@enduml
